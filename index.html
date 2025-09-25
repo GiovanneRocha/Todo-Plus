@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tarefas+ — To‑Do simples e completo</title>
+  <meta name="description" content="Aplicativo To‑Do em HTML, CSS e JS puro, com filtros, ordenação, tema claro/escuro e persistência local." />
+  <meta property="og:title" content="Tarefas+" />
+  <meta property="og:description" content="To‑Do simples em HTML/CSS/JS, sem dependências." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/img/icons/check.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/css/reset.css" />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+</head>
+<body>
+  <header class="header">
+    <h1 class="header__title" aria-label="Título do aplicativo">Tarefas+</h1>
+    <div class="header__actions">
+      <button id="helpBtn" class="btn btn--ghost" aria-haspopup="dialog" aria-controls="helpDialog" title="Ajuda (? ou /)">❓</button>
+      <button id="themeToggle" class="btn btn--ghost" aria-label="Alternar tema (t)" title="Alternar tema (t)"></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="formTitle">
+      <h2 id="formTitle">Nova tarefa</h2>
+      <form id="taskForm" class="form" autocomplete="off">
+        <div class="form__row">
+          <label class="form__col">
+            <span>Título</span>
+            <input name="title" id="titleInput" required maxlength="80" placeholder="Ex.: Revisar relatório mensal" />
+          </label>
+          <label class="form__col">
+            <span>Categoria</span>
+            <select name="category" id="categoryInput">
+              <option>Trabalho</option>
+              <option>Estudos</option>
+              <option>Pessoal</option>
+            </select>
+          </label>
+        </div>
+        <div class="form__row">
+          <label class="form__col">
+            <span>Prioridade</span>
+            <select name="priority" id="priorityInput">
+              <option>Baixa</option>
+              <option>Média</option>
+              <option>Alta</option>
+            </select>
+          </label>
+          <label class="form__col">
+            <span>Prazo</span>
+            <input type="date" name="due" id="dueInput" />
+          </label>
+        </div>
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary" title="Adicionar (Ctrl+Enter)">Adicionar</button>
+          <button type="reset" class="btn btn--ghost">Limpar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="listTitle">
+      <div class="toolbar">
+        <h2 id="listTitle" class="sr-only">Lista de tarefas</h2>
+        <div class="toolbar__left">
+          <label class="search">
+            <span class="sr-only">Buscar</span>
+            <input id="searchInput" placeholder="Buscar… (/ ou Ctrl+K)" aria-label="Buscar" />
+          </label>
+          <select id="filterCategory" aria-label="Filtrar por categoria">
+            <option value="">Todas as categorias</option>
+            <option>Trabalho</option>
+            <option>Estudos</option>
+            <option>Pessoal</option>
+          </select>
+          <select id="filterStatus" aria-label="Filtrar por status">
+            <option value="">Todos</option>
+            <option value="abertas">Abertas</option>
+            <option value="concluidas">Concluídas</option>
+          </select>
+          <select id="filterPriority" aria-label="Filtrar por prioridade">
+            <option value="">Todas as prioridades</option>
+            <option>Alta</option>
+            <option>Média</option>
+            <option>Baixa</option>
+          </select>
+          <select id="sortBy" aria-label="Ordenar por">
+            <option value="createdAt">Criação</option>
+            <option value="due">Prazo</option>
+            <option value="priority">Prioridade</option>
+            <option value="title">Título</option>
+          </select>
+        </div>
+        <div class="toolbar__right">
+          <button id="exportBtn" class="btn" title="Exportar JSON (Alt+E)">Exportar</button>
+          <label for="importInput" class="btn btn--ghost" title="Importar JSON (Alt+I)">Importar</label>
+          <input type="file" id="importInput" accept="application/json" class="sr-only" />
+        </div>
+      </div>
+
+      <div class="counters" aria-live="polite">
+        <span id="countTotal">0</span> totais ·
+        <span id="countOpen">0</span> abertas ·
+        <span id="countDone">0</span> concluídas
+      </div>
+
+      <ul id="taskList" class="list" aria-live="polite" aria-label="Tarefas"></ul>
+    </section>
+  </main>
+
+  <dialog id="helpDialog" class="dialog" aria-labelledby="helpTitle">
+    <h2 id="helpTitle">Atalhos de teclado</h2>
+    <ul class="kbd-list">
+      <li><kbd>t</kbd> Alternar tema</li>
+      <li><kbd>?</kbd> / <kbd>/</kbd> Abrir ajuda</li>
+      <li><kbd>/</kbd> ou <kbd>Ctrl</kbd> + <kbd>K</kbd> Focar busca</li>
+      <li><kbd>Ctrl</kbd> + <kbd>Enter</kbd> Adicionar tarefa</li>
+      <li><kbd>Alt</kbd> + <kbd>E</kbd> Exportar JSON</li>
+      <li><kbd>Alt</kbd> + <kbd>I</kbd> Importar JSON</li>
+    </ul>
+    <div class="dialog__actions"><button class="btn btn--primary" data-close>Fechar</button></div>
+  </dialog>
+
+  <template id="taskItemTemplate">
+    <li class="task" tabindex="0">
+      <label class="task__left">
+        <input type="checkbox" class="task__check" />
+        <span class="task__title"></span>
+      </label>
+      <div class="task__meta">
+        <span class="badge badge--cat"></span>
+        <span class="badge badge--prio"></span>
+        <span class="badge badge--due"></span>
+      </div>
+      <div class="task__actions">
+        <button class="icon-btn edit" title="Editar" aria-label="Editar">✏️</button>
+        <button class="icon-btn delete" title="Excluir" aria-label="Excluir">🗑️</button>
+      </div>
+    </li>
+  </template>
+
+  <script type="module" src="assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+:root{
+  /* Paleta baseada nas cores da Villares */
+  --primary:#045494;
+  --primary-600:#387db4;
+  --primary-400:#4a83b6;
+  --accent:#7caccc;
+  --bg:#ffffff; /* claro */
+  --fg:#0f172a;
+  --muted:#64748b;
+  --surface:#f1f5f9;
+  --border:#e2e8f0;
+  --radius:12px;
+  --focus:2px solid var(--primary);
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b1220; /* escuro */
+    --fg:#e2e8f0;
+    --muted:#94a3b8;
+    --surface:#111827;
+    --border:#1f2937;
+  }
+}
+
+/* Força tema escuro quando .theme-dark está no html */
+html.theme-dark{
+  --bg:#0b1220;
+  --fg:#e2e8f0;
+  --muted:#94a3b8;
+  --surface:#111827;
+  --border:#1f2937;
+}
